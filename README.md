@@ -118,9 +118,9 @@ including Grafana Enterprise versions.
 |       **Component**                                |  **Version**  | **Helm Chart** |
 | -------------------------------------------------- | ------------- | -------------- |
 | [Mimir](https://github.com/grafana/mimir)          | **v3.2.7**    |    *6.2.3*     |
-| [Kube-Prometheus-Stack](https://github.com/prometheus-community/helm-charts) | * | *91.8.2* |
-|    -->  Prometheus Operator                        | **v0.94.1**   |      " "       |
-|    -->  Prometheus                                 | **v3.15.0**   |      " "       |
+| [Kube-Prometheus-Stack](https://github.com/prometheus-community/helm-charts) | * | *94.3.1* |
+|    -->  Prometheus Operator                        | **v0.95.2**   |      " "       |
+|    -->  Prometheus                                 | **v3.16.0**   |      " "       |
 | [Grafana](https://github.com/grafana/grafana)      | **v13.3.2**   |   *14.7.1*     |
 |    -->  PostgresDb  (*optional*)                   |   **17**      |      n/a       |
 | [Loki](https://github.com/grafana/loki)            | **v3.7.11**   |   *21.6.5*     |
