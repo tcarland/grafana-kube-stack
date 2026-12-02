@@ -1,8 +1,8 @@
-grafana/alloy:v1.21.3
-grafana/mimir:3.2.3
-grafana/grafana:13.3.0
-grafana/loki:3.7.9
-grafana/loki-canary:3.7.9
+grafana/alloy:v1.22.0
+grafana/mimir:3.2.7
+grafana/grafana:13.3.2
+grafana/loki:3.7.11
+grafana/loki-canary:3.7.11
 grafana/tempo:3.1.1
 postgres/17-alpine
 quay.io/prometheus-operator/prometheus-operator:v0.94.1
@@ -11,21 +11,21 @@ quay.io/prometheus/prometheus:v3.15.0    # -distroless
 quay.io/prometheus/alertmanager:v0.34.1
 quay.io/prometheus/node-exporter:v1.12.1 # -distroless
 registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0
-quay.io/kiwigrid/k8s-sidecar:2.14.1
+quay.io/kiwigrid/k8s-sidecar:2.14.3
 ghcr.io/jkroepke/kube-webhook-certgen:1.8.9
-ghcr.io/jkroepke/access-log-exporter:0.4.11
+ghcr.io/jkroepke/access-log-exporter:1.0.4
 bats/bats:1.14.0
 busybox:1.38.0
 
-istio/proxyv2:1.31.3
-istio/pilot:1.31.3
+istio/proxyv2:1.32.0
+istio/pilot:1.32.0
 
 memcached:1.6.45-alpine
 prom/memcached-exporter:v0.18.0
-nginxinc/nginx-unprivileged:1.31-alpine
+nginxinc/nginx-unprivileged:1.31.10-alpine3.24
 apache/kafka-native:4.1.0
 
-#grafana/grafana-enterprise:13.1
+#grafana/grafana-enterprise:13.3
 #grafana/enterprise-traces:2.8
 #grafana/enterprise-metrics:2.17
 #grafana/enterprise-logs:3.6

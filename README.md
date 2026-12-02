@@ -117,15 +117,15 @@ including Grafana Enterprise versions.
 
 |       **Component**                                |  **Version**  | **Helm Chart** |
 | -------------------------------------------------- | ------------- | -------------- |
-| [Mimir](https://github.com/grafana/mimir)          | **v3.2.3**    |    *6.2.2*     |
+| [Mimir](https://github.com/grafana/mimir)          | **v3.2.7**    |    *6.2.3*     |
 | [Kube-Prometheus-Stack](https://github.com/prometheus-community/helm-charts) | * | *91.8.2* |
 |    -->  Prometheus Operator                        | **v0.94.1**   |      " "       |
 |    -->  Prometheus                                 | **v3.15.0**   |      " "       |
-| [Grafana](https://github.com/grafana/grafana)      | **v13.3.0**   |   *14.3.0*     |
+| [Grafana](https://github.com/grafana/grafana)      | **v13.3.2**   |   *14.7.1*     |
 |    -->  PostgresDb  (*optional*)                   |   **17**      |      n/a       |
-| [Loki](https://github.com/grafana/loki)            | **v3.7.9**    |   *20.2.1*    |
-| [Tempo](https://github.com/grafana/tempo)          | **v3.1.1**    |   *3.17.1*      |
-| [Alloy](https://github.com/grafana/alloy)          | **v1.21.3**   |   *1.15.0*     |
+| [Loki](https://github.com/grafana/loki)            | **v3.7.11**   |   *21.6.5*     |
+| [Tempo](https://github.com/grafana/tempo)          | **v3.1.1**    |   *3.30.1*      |
+| [Alloy](https://github.com/grafana/alloy)          | **v1.22.0**   |   *1.16.0*     |
 
 ** Note that Chart tags can be located in the source repository for most components
    save for Grafana, Loki and Tempo having been relocated to the 
