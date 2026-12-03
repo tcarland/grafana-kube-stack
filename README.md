@@ -1,6 +1,6 @@
 Grafana Stack on Kubernetes
 ===========================
-v26.11.02
+v26.12.02
 
 Copyright (c)2025-2026 Timothy C. Arland <tcarland at gmail dot com>
 
@@ -143,7 +143,7 @@ details of the internal architecture.
 - [Grafana](https://grafana.com/docs/grafana/v13.3/)
 - [Tempo](https://grafana.com/docs/tempo/v3.1.x/)
 - [Mimir](https://grafana.com/docs/mimir/v3.2.x/)
-- [Alloy](https://grafana.com/docs/alloy/v1.21/)
+- [Alloy](https://grafana.com/docs/alloy/v1.22/)
 
 <br>
 
@@ -152,10 +152,10 @@ details of the internal architecture.
 - [kustomize](https://github.com/kubernetes-sigs/kustomize) : v5.8.3
 - [helm](https://github.com/helm/helm) : v4.2.0
 - [yq](https://github.com/mikefarah/yq) : v4.53.3
-- [mc](https://github.com/minio/mc) : latest stable (if using MinIO)
 - [istio](https://github.com/istio/istio) : v1.31.3 (for the Ingress Controller)
-- [aws](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) 
-- **httpd-tools** : system package for htpasswd (deprecated; for use with nginx only)
+- [mc](https://github.com/minio/mc) : latest stable (if using MinIO)
+- [aws cli](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) 
+- **httpd-tools** : system package for htpasswd (deprecated; for use with nginx ingress controller only)
 
 <br>
 
@@ -388,13 +388,12 @@ variable.
 
 Note that *distributed* is the recommneded path by Grafana. 
 
-Recent versions of the chart configure a *podAntiAffinity* to 
-force that components run on a separate host. In some smaller 
-or virtualized clusters, this can cause an issue thus this is 
-disabled by default in our values by setting `affinity: null`
-for the components that define it. This can be removed or 
-commented for larger production deployments where the requiremnts 
-can be met.
+Recent versions of the chart configure a *podAntiAffinity* to force 
+that components run on a separate host. In some smaller or 
+virtualized clusters, this can cause an issue thus this is disabled 
+by default in our values by setting `affinity: null` for the 
+components that define it. This can be removed or commented for 
+larger production deployments where the requiremnts  can be met.
 
 Fetch the chart first for validation.
 ```sh
@@ -414,10 +413,10 @@ and endpoint for clients.
 
 Ingress manifests for *Nginx* or *Istio* are provided as `loki/ingress/nginx`
 and `loki/ingress/istio` respectively. The setup script looks for the 
-configuration variable *LOKI_DOMAINNAME* and configures the correct ingress 
-based on *INGRESS_NAMESPACE* as well as copying certificates from the envdir or 
-`env/$envname/certs/loki.*`.  TLS Certificates should be in PEM format 
-and named as `loki.crt` and `loki.key`.
+configuration variable *LOKI_DOMAINNAME* and configures the correct 
+ingress based on *INGRESS_NAMESPACE* as well as copying certificates 
+from the envdir or  `env/$envname/certs/loki.*`.  TLS Certificates 
+should be in PEM format and named as `loki.crt` and `loki.key`.
 ```sh
 kustomize build loki/ingress/$ingress/ | kubectl apply -f -
 ```
@@ -475,9 +474,9 @@ kustomize build --enable-helm grafana/overlays/$envname/ | kubectl apply -f -
 ## High-Availability
 
 Grafana supports HA mode but requires an alternate database configuration 
-to the default built-in *sqllite*. This deployment uses HA by default, though 
-that can be easily reverted by changing the replica count and commenting the 
-`[database]` configuration of the *grafana.ini*.
+to the default built-in *sqllite*. This deployment uses HA by default, 
+though that can be easily reverted by changing the replica count and 
+commenting the  `[database]` configuration of the *grafana.ini*.
 
 ### PostgresDb
 
@@ -534,18 +533,19 @@ that can be used to manage Alloy deployments, however it deploys the binary
 as the `root` user. 
 
 The playbook provided as `alloy/ansible` installs the *Alloy* binary 
-as a service account user and group instead. Refer to the Alloy Ansible [Readme](alloy/ansible/README-ansible.md)
+as a service account user and group instead. Refer to the Alloy Ansible 
+[Readme](alloy/ansible/README-ansible.md)
 
-**Note** that the configured endpoints for Alloy (mostly all use a protocol designation 
-(eg. https://) except for *Tempo*, whose endpoints are only <SERVICE:PORT>.
+**Note** that the configured endpoints for Alloy (mostly all use a protocol 
+designation  (eg. https://) except for *Tempo*, whose endpoints are only <SERVICE:PORT>.
 
 As stated in the *Mimir* section, when collecting metrics, they can be routed to 
 either *Prometheus* (legacy) or directly to *Mimir* (preferred). Currently, the 
-project has configured both Mimir and Prometheus* to be exposed external to the cluster 
-with authentication for agents using the `prometheus.remote_write` endpoint. Internal 
-to the cluster we do not enforce auth and we can route direct the the distributor, but 
-note that the Prometheus and Mimir *remote_write* endpoints have a different API path
-respectively.
+project has configured both Mimir and Prometheus* to be exposed external to the 
+cluster  with authentication for agents using the `prometheus.remote_write` 
+endpoint. Internal to the cluster we do not enforce auth and we can route direct 
+to the distributor, but note that the Prometheus and Mimir *remote_write* endpoints 
+have a different API path respectively.
 
 - Prometheus  :  http://prometheus:9090/api/v1/write
 - Mimir       :  http://mimir-distributor:8080/api/v1/push
