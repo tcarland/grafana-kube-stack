@@ -1,6 +1,6 @@
 Grafana Stack on Kubernetes
 ===========================
-v26.12.02
+v26.12.29
 
 Copyright (c)2025-2026 Timothy C. Arland <tcarland at gmail dot com>
 
