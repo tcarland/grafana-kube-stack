@@ -10,7 +10,7 @@ tempo:
   image:
     registry: docker.io
     repository: grafana/tempo
-    tag: 3.1.1
+    tag: 3.1.2
     pullSecrets: []
     pullPolicy: IfNotPresent
   
@@ -104,7 +104,7 @@ memcached:
     registry: null
     pullSecrets: []
     repository: memcached
-    tag: 1.6.45-alpine
+    tag: 1.6.47-alpine
 
 memcachedExporter:
   enabled: false
@@ -118,8 +118,8 @@ gateway:
   enabled: true
   image:
     registry: null
-    repository: nginxinc/nginx-unprivileged
-    tag: 1.31-alpine3.24
+    repository: nginx/nginx-unprivileged
+    tag: 1.31.11-alpine3.24
   ingress:
     enabled: false
   basicAuth:

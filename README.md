@@ -1,6 +1,6 @@
 Grafana Stack on Kubernetes
 ===========================
-v26.12.02
+v26.12.29
 
 Copyright (c)2025-2026 Timothy C. Arland <tcarland at gmail dot com>
 
@@ -115,21 +115,20 @@ including Grafana Enterprise versions.
 
 ## Components Matrix
 
-|       **Component**                                |  **Version**  | **Helm Chart** |
-| -------------------------------------------------- | ------------- | -------------- |
-| [Mimir](https://github.com/grafana/mimir)          | **v3.2.7**    |    *6.2.3*     |
+|       **Component**                               |  **Version** |   **Helm**   |
+| ------------------------------------------------- | ------------ | ------------ |
+| [Mimir](https://github.com/grafana/mimir)         | **v3.2.7**   |   *6.2.3*    |
 | [Kube-Prometheus-Stack](https://github.com/prometheus-community/helm-charts) | * | *94.3.1* |
-|    -->  Prometheus Operator                        | **v0.95.2**   |      " "       |
-|    -->  Prometheus                                 | **v3.16.0**   |      " "       |
-| [Grafana](https://github.com/grafana/grafana)      | **v13.3.2**   |   *14.7.1*     |
-|    -->  PostgresDb  (*optional*)                   |   **17**      |      n/a       |
-| [Loki](https://github.com/grafana/loki)            | **v3.7.11**   |   *21.6.5*     |
-| [Tempo](https://github.com/grafana/tempo)          | **v3.1.1**    |   *3.30.1*      |
-| [Alloy](https://github.com/grafana/alloy)          | **v1.22.0**   |   *1.16.0*     |
+|    -->  Prometheus Operator                       | **v0.95.2**  |     " "      |
+|    -->  Prometheus                                | **v3.16.0**  |     " "      |
+| [Grafana](https://github.com/grafana/grafana)     | **v13.4.1**  |  *15.5.5*    |
+|    -->  PostgresDb  (*optional*)                  |   **17**     |     n/a      |
+| [Loki](https://github.com/grafana/loki)           | **v3.7.11**  |  *22.6.2*    |
+| [Tempo](https://github.com/grafana/tempo)         | **v3.1.2**   |  *4.6.3*     |
+| [Alloy](https://github.com/grafana/alloy)         | **v1.23.0**  |  *1.17.0*    |
 
-** Note that Chart tags can be located in the source repository for most components
-   save for Grafana, Loki and Tempo having been relocated to the 
-   [grafana-community](https://github.com/grafana-community/helm-charts) repository.
+** Note that Chart tags can be located in the source repository for most components,
+   save for Mimir and Loki, have been relocated to the [grafana-community](https://github.com/grafana-community/helm-charts) repository.
 
 <br>
 
@@ -140,7 +139,7 @@ in Kubernetes. Refer to the official Grafana documentation for each component fo
 details of the internal architecture.
 
 - [Loki](https://grafana.com/docs/loki/v3.7.x/)
-- [Grafana](https://grafana.com/docs/grafana/v13.3/)
+- [Grafana](https://grafana.com/docs/grafana/v13.4/)
 - [Tempo](https://grafana.com/docs/tempo/v3.1.x/)
 - [Mimir](https://grafana.com/docs/mimir/v3.2.x/)
 - [Alloy](https://grafana.com/docs/alloy/v1.22/)
@@ -151,7 +150,7 @@ details of the internal architecture.
 
 - [kustomize](https://github.com/kubernetes-sigs/kustomize) : v5.8.3
 - [helm](https://github.com/helm/helm) : v4.2.0
-- [yq](https://github.com/mikefarah/yq) : v4.53.3
+- [yq](https://github.com/mikefarah/yq) : v4.54.3
 - [istio](https://github.com/istio/istio) : v1.31.3 (for the Ingress Controller)
 - [mc](https://github.com/minio/mc) : latest stable (if using MinIO)
 - [aws cli](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) 

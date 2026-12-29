@@ -2,7 +2,7 @@
 #
 # Timothy C. Arland <tcarland at gmail dot com>
 PNAME=${0##*\/}
-VERSION="v26.12.02"
+VERSION="v26.12.29"
 
 binpath=$(dirname "$0")
 project=$(dirname "$(realpath "$binpath")")
@@ -59,6 +59,14 @@ if [ -z "$envname" ]; then
     echo "$PNAME Error, ENV name not provided" >&2
     echo "  The name should match the environment path under env/" >&2
     exit 1
+fi
+
+if [[ "$envname" =~ help ]]; then
+    echo "Usage: $PNAME <envname>"
+    echo "  <envname> should match the environment path under env/"
+    echo "  Example: $PNAME dev  should match 'env/dev/dev.env'"
+    echo "  Set S3_SKIP_CREATE to 'true' to skip creating S3 buckets"
+    exit 0
 fi
 
 if [ ! -f "env/${envname}/${envname}.env" ]; then
