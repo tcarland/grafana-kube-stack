@@ -6,6 +6,6 @@ alloy:
 image:
   registry: docker.io
   repository: grafana/alloy
-  tag: v1.22.0
+  tag: v1.23.0
   pullPolicy: IfNotPresent
   pullSecrets: []

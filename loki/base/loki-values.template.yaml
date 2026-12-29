@@ -68,7 +68,7 @@ memcached:
   enabled: true
   image:
     repository: memcached
-    tag: 1.6.45-alpine
+    tag: 1.6.47-alpine
 memcachedExporter:
   enabled: true
   image:
@@ -113,8 +113,8 @@ gateway:
   replicas: 1
   image:
     registry: docker.io
-    repository: nginxinc/nginx-unprivileged
-    tag: 1.31-alpine3.24
+    repository: nginx/nginx-unprivileged
+    tag: 1.31.11-alpine3.24
   envoy:
     image:
       registry: docker.io
@@ -133,7 +133,7 @@ gateway:
     image:
       registry: ghcr.io
       repository: "jkroepke/access-log-exporter"
-      tag: "1.0.4"
+      tag: "1.0.5"
     
 test:
   enabled: false
@@ -142,7 +142,7 @@ sidecar:
   image:
     registry: quay.io
     repository: kiwigrid/k8s-sidecar
-    tag: 2.14.3
+    tag: 2.18.1
     
 # experimental
 bloomPlanner:
